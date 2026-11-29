@@ -67,10 +67,8 @@ public class Activity2 extends AppCompatActivity {
             int idSelectat =rgIncalzire.getCheckedRadioButtonId();
             RadioButton rbSelectat = findViewById(idSelectat);
             String incalzire = (rbSelectat != null) ? rbSelectat.getText().toString() : "Nementionat";
-
             Camera c = new Camera(mp2, balcon, aerConditionat, incalzire);
-            Bundle bundle = new Bundle();
-            bundle.putParcelable("CameraMea", c);
+
 
             Intent resultIntent = new Intent();
 

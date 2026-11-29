@@ -37,6 +37,9 @@ public class Camera implements Parcelable {
         destination.writeByte((byte) (aerconditionat ? 1 : 0));
         destination.writeString(incalzire);
     }
+
+
+
     @Override
     public int describeContents() {return  0;}
 

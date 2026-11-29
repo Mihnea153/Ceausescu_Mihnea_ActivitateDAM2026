@@ -27,14 +27,7 @@ public class MainActivity extends AppCompatActivity {
                     Bundle bundle = result.getData().getExtras();
                     if (bundle != null) {
                         Camera cameraPrimita = bundle.getParcelable("CameraMea");
-                        if (cameraPrimita != null) {
-
-
-                            listaCamere.add(cameraPrimita);
-
-
-
-                            Toast.makeText(this, cameraPrimita.toString(), Toast.LENGTH_LONG).show();
+                        if (cameraPrimita != null) {listaCamere.add(cameraPrimita);
                         }
                     }
                 }
@@ -77,6 +70,13 @@ public class MainActivity extends AppCompatActivity {
             intent.putParcelableArrayListExtra("listaCamere",listaCamere);
             startActivity(intent);
 
+        });
+
+        Button btnImagini = findViewById(R.id.btnImagini);
+
+        btnImagini.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ImaginiActivity.class);
+            startActivity(intent);
         });
 
 
