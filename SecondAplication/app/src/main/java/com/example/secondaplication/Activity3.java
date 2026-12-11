@@ -2,9 +2,7 @@ package com.example.secondaplication;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -15,11 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.List;
 
-
-   public class Activity3 extends AppCompatActivity {
-
-
+public class Activity3 extends AppCompatActivity {
 
     private ArrayList<Camera> listaPrimita;
     private CameraAdapter adapter;
@@ -45,10 +41,20 @@ import java.util.ArrayList;
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_3);
 
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
         ListView lvCamere = findViewById(R.id.lvCamere);
 
-
-        listaPrimita = MainActivity.listaCamere;
+        listaPrimita = (ArrayList<Camera>) AppDatabase.getInstance(this).cameraDao().getAll();
+        
+        List<Camera> camereMari = AppDatabase.getInstance(this).cameraDao().getCamereCuSuprafataMinima(15.0f);
+        if (listaPrimita != null && !listaPrimita.isEmpty()) {
+            Camera c = AppDatabase.getInstance(this).cameraDao().getById(listaPrimita.get(0).getId());
+        }
 
         if (listaPrimita != null) {
             adapter = new CameraAdapter(this, listaPrimita);
@@ -64,8 +70,9 @@ import java.util.ArrayList;
                 editLauncher.launch(intent);
             });
 
-
             lvCamere.setOnItemLongClickListener((parent, view, position, id) -> {
+                Camera deSters = listaPrimita.get(position);
+                AppDatabase.getInstance(Activity3.this).cameraDao().delete(deSters);
                 listaPrimita.remove(position);
                 adapter.notifyDataSetChanged();
                 return true;

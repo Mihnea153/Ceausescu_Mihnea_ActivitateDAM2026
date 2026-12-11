@@ -34,17 +34,21 @@ public class ActivityAi extends AppCompatActivity {
         RadioGroup rgIncalzire = findViewById(R.id.rgIncalzire);
         Button btnSalveaza = findViewById(R.id.btnSalveaza);
 
-        btnSalveaza.setOnClickListener(v->{
+        btnSalveaza.setOnClickListener(v -> {
             String textMp2 = etMp2.getText().toString();
-            float mp2 = textMp2.isEmpty() ? 0f: Float.parseFloat(textMp2);
+            float mp2 = textMp2.isEmpty() ? 0f : Float.parseFloat(textMp2);
             boolean balcon = cbBalcon.isChecked();
             boolean aerConditionat = swAerConditionat.isChecked();
 
-            int idSelectat =rgIncalzire.getCheckedRadioButtonId();
+            int idSelectat = rgIncalzire.getCheckedRadioButtonId();
             RadioButton rbSelectat = findViewById(idSelectat);
             String incalzire = (rbSelectat != null) ? rbSelectat.getText().toString() : "Nementionat";
 
             Camera c = new Camera(mp2, balcon, aerConditionat, incalzire);
+
+            long id = AppDatabase.getInstance(getApplicationContext()).cameraDao().insert(c);
+            c.setId(id);
+
             Bundle bundle = new Bundle();
             bundle.putParcelable("CameraMea", c);
 
